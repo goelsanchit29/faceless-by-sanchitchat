@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faceless by SanchitChat · Animated faceless videos with Claude</title>
+<meta name="description" content="Make animated faceless videos for YouTube and Instagram with Claude. 16 animation styles, scripts, a free AI voice and one-command setup. ₹499 one-time.">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fonts/space-grotesk-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--bg:#fafafa;--ink:#0b0b0b;--muted:#5d5d5d;--line:#ececec;--y:#f5b400;--y2:#ffd54a;--ylight:#fff7d6;--green:#16a34a;--red:#e11d2e;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:88px;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Grotesk,Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+.y{color:#e8a600}.r{color:var(--red)}.g{color:var(--green)}
+section{padding:72px 0}
+.center{text-align:center}
+.sec-title{font-size:clamp(1.7rem,3.4vw,2.5rem);text-align:center;max-width:900px;margin:0 auto}
+.sec-sub{text-align:center;color:var(--muted);max-width:640px;margin:12px auto 0}
+.fine{font-size:.74rem;color:#8a8a8a;text-align:center;max-width:760px;margin:18px auto 0}
+
+/* buttons */
+.cta-wrap{display:flex;justify-content:center;margin-top:30px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#000;color:#fff;font-weight:700;font-size:1.08rem;padding:17px 28px;border-radius:9px;box-shadow:0 10px 24px rgba(0,0,0,.22);text-transform:uppercase;letter-spacing:.01em;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn .badge{position:absolute;top:-11px;right:16px;background:var(--ylight);color:#000;border:1px solid var(--y);border-radius:100px;font-size:.62rem;font-weight:700;padding:2px 9px;letter-spacing:0;text-transform:none}
+
+/* top bar */
+.topbar{background:linear-gradient(90deg,#f5b400,#ffd54a,#f5b400);text-align:center;font-weight:600;font-size:.86rem;padding:8px 12px}
+.topbar .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* hero */
+.hero{padding:26px 0 0}
+.hero-card{position:relative;overflow:hidden;background:#fff;border-radius:22px;box-shadow:0 6px 30px rgba(0,0,0,.06);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:40px}
+.swoosh{position:absolute;right:-60px;top:-40px;width:520px;height:520px;pointer-events:none}
+.hero h1{font-size:clamp(2rem,3.6vw,2.75rem)}
+.chip-yt{display:inline-block;background:#ff0000;color:#fff;border-radius:8px;padding:0 10px;margin-top:4px}
+.chip-ig{display:inline-block;background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4);color:#fff;border-radius:8px;padding:0 10px;margin-top:4px}
+.hero .sub{font-size:1.3rem;color:#333;margin:18px 0 26px;line-height:1.35}
+.proof-row{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+.avatars{display:flex}
+.avatars img{width:38px;height:38px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-left:-9px;background:#ddd}
+.avatars img:first-child{margin-left:0}
+.proof-row b{font-size:.95rem}
+.proof-row small{display:block;color:var(--muted);font-size:.74rem;line-height:1.3}
+.stars{color:var(--y);letter-spacing:1px}
+.hero-media{position:relative;z-index:1;padding-top:26%;max-width:560px;width:100%;margin-left:auto}
+.dash-card{position:absolute;top:0;right:0;width:80%;background:#1c1d20;border-radius:12px;padding:6px;box-shadow:0 14px 30px rgba(0,0,0,.22);transform:rotate(2deg)}
+.dash-card img{border-radius:8px;width:100%}
+.dash-card .ring{position:absolute;left:7%;top:53%;width:44%;height:21%;border:3px solid var(--red);border-radius:50%;transform:rotate(-3deg)}
+.callout{position:absolute;left:0;top:2%;background:#fff;border-radius:10px;padding:7px 12px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:3;transform:rotate(-3deg)}
+.callout b{display:block;font:700 1.45rem/1.05 Grotesk,Inter}
+.callout small{color:var(--muted);font-size:.76rem}
+.talk{position:relative;z-index:2;width:88%;background:#111;border-radius:14px;padding:8px;box-shadow:0 22px 44px rgba(0,0,0,.3);transform:rotate(-1.5deg)}
+.talk-vid{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#ffe27a,#f5b400)}
+.talk-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 8px rgba(255,255,255,.25)}
+.play svg{width:24px;height:24px;margin-left:3px}
+.play[hidden]{display:none}
+.unmute{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;border:0;border-radius:999px;background:rgba(0,0,0,.78);color:#fff;font:700 15px Inter,sans-serif;padding:10px 18px;cursor:pointer;box-shadow:0 0 0 0 rgba(245,180,0,.7);animation:unm 1.6s infinite}
+.unmute svg{width:20px;height:20px}
+.talk-vid.playing .unmute{display:none}
+@keyframes unm{0%{box-shadow:0 0 0 0 rgba(245,180,0,.7)}70%{box-shadow:0 0 0 12px rgba(245,180,0,0)}100%{box-shadow:0 0 0 0 rgba(245,180,0,0)}}
+.talk-label{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);color:#fff;border-radius:6px;padding:5px 9px;font:600 .78rem/1.25 Inter}
+.talk-label small{display:block;font-weight:400;color:#ccc;font-size:.68rem}
+.talk-vid.playing .play,.talk-vid.playing .talk-label{display:none}
+.screen-bar{display:flex;gap:6px;padding:2px 4px 9px;align-items:center;color:#aaa;font:600 .72rem Inter}
+.screen-bar i{width:9px;height:9px;border-radius:50%;background:#555}
+.screen-bar i:nth-child(1){background:#ff5f57}.screen-bar i:nth-child(2){background:#febc2e}.screen-bar i:nth-child(3){background:#28c840}
+.screen-bar span{margin-left:8px}
+/* icons */
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.15em}
+
+/* ticker */
+.ticker{overflow:hidden;padding:24px 0 8px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker-track{display:flex;gap:16px;width:max-content;animation:scroll 40s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.tcard{width:260px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 18px rgba(0,0,0,.05);border:1px solid var(--line)}
+.tcard .res b{display:block;font:700 1.55rem/1.1 Grotesk,Inter;color:var(--green)}
+.tcard .res span{font-size:.86rem;color:#333}
+.tcard .tw{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.tcard .ini{width:36px;height:36px;border-radius:9px;object-fit:cover;display:grid;place-items:center;font:700 .95rem Grotesk,Inter;color:#fff;flex:none}
+.tcard .tw b{font-size:.88rem;display:block}
+.tcard .tw small{color:var(--muted);font-size:.74rem}
+.ticker-note{font-size:.72rem;color:#8a8a8a;text-align:center;margin-top:6px}
+
+/* sticky price bar */
+.pricebar{position:fixed;z-index:50;left:0;right:0;bottom:0;background:linear-gradient(90deg,#fff3c4,#ffe27a,#fff3c4);border-top:1px solid #f0d36b;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.pricebar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0}
+.pb-price b{font:700 1.6rem/1 Grotesk,Inter}
+.pb-price s{color:#555;font-size:1.25rem;margin-right:4px}
+.pb-price small{display:block;font-size:.8rem;color:#333;margin-top:2px}
+.pb-mid{display:flex;gap:26px;font:600 1.15rem Grotesk,Inter;align-items:center}
+.pb-mid span{display:flex;align-items:center;gap:7px}
+.cd{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+.pricebar .btn{padding:14px 22px;font-size:.98rem}
+
+/* pains */
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.pains h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.pains p.lead{color:#333;margin-top:10px;max-width:300px}
+.pain-list{display:grid;gap:12px}
+.pain{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 18px;font-weight:500;cursor:pointer;text-align:left;font-size:1rem;color:var(--ink);transition:.15s}
+.pain .ic{font-size:1.25rem;width:26px;display:grid;place-items:center;color:#c48a00}
+.pain.on{border-color:var(--y);background:var(--ylight);box-shadow:0 0 0 3px rgba(245,180,0,.18)}
+.pain.on:after{content:"✓";margin-left:auto;font-weight:800;color:#c48a00}
+.pain-hit{text-align:center;color:#333;margin-top:34px}
+
+/* trend meter */
+.meter{max-width:900px;margin:34px auto 0;background:#fff;border-radius:20px;padding:30px 24px 24px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.meter-bar{position:relative;height:16px;border-radius:100px;background:linear-gradient(90deg,#16a34a,#7ed957 22%,#f5c542 50%,#f08a3c 75%,#d7263d);margin:46px 0 12px}
+.meter-pin{position:absolute;left:14%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid #000;box-shadow:0 0 0 4px rgba(22,163,74,.35);animation:pulse 1.6s infinite}
+.meter-pin:before{content:"YOU ARE HERE";position:absolute;bottom:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 .7rem/1 Inter;letter-spacing:.08em;background:#000;color:#ffd54a;border-radius:100px;padding:6px 10px}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(22,163,74,0)}}
+.meter-labels{display:grid;grid-template-columns:repeat(3,1fr);font:800 .72rem/1 Inter;letter-spacing:.1em;color:#777}
+.meter-labels span:nth-child(2){text-align:center}.meter-labels span:nth-child(3){text-align:right}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.phases div{border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.phases div.now{border-color:#16a34a;background:#effaf2}
+.phases small{font:700 .7rem Inter;letter-spacing:.1em;color:#888}
+.phases b{display:block;font:700 1.15rem Grotesk,Inter;margin:3px 0}
+.phases p{font-size:.88rem;color:#444}
+.meter .line{text-align:center;margin-top:18px;font:700 1.2rem Grotesk,Inter}
+
+/* tabs + video cards */
+.tabs{display:flex;justify-content:center;margin-top:26px}
+.tabs div{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:4px}
+.tabs button{border:0;background:none;border-radius:100px;padding:8px 18px;font:600 .88rem Inter;cursor:pointer;color:#333}
+.tabs button[aria-selected=true]{background:var(--y);color:#000}
+.panel{display:none;margin-top:30px}
+.panel.on{display:block}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:960px;margin:0 auto}
+.vcard{background:#eef7ff;border:1px solid #cfe6fb;border-radius:16px;padding:11px 11px 16px;text-align:center}
+.vcard .media{position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:3/4;cursor:pointer;border:0;width:100%;display:block;padding:0}
+.vcard .media img{width:100%;height:100%;object-fit:cover}
+.vcard .media.wide{aspect-ratio:16/10}
+.playdot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(245,180,0,.3);color:#000}
+.playdot svg{width:20px;height:20px;margin-left:3px}
+.vcard h3{font:700 1rem/1.3 Grotesk,Inter;margin-top:12px}
+.vcard p{font-size:.84rem;color:#555;margin-top:4px}
+.vcard .nums{display:flex;justify-content:center;gap:16px;margin-top:8px;font-size:.84rem}
+.vcard .nums b{font:700 1.1rem Grotesk,Inter;display:block}
+.vcard .ratio{display:inline-block;margin-top:8px;background:#dcfce7;color:#166534;border-radius:100px;font-size:.76rem;font-weight:700;padding:3px 10px}
+.vcard .links{display:flex;justify-content:center;gap:12px;margin-top:8px;font-size:.8rem;font-weight:600}
+.vcard .links a{text-decoration:underline;text-underline-offset:3px}
+
+/* who */
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.who{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.who h3{font-size:1.2rem;display:flex;align-items:center;gap:10px}
+.who h3 .i{width:34px;height:34px;padding:7px;border-radius:9px;background:var(--ylight);color:#c48a00}
+.notfor h3{display:flex;align-items:center;gap:8px}.notfor h3 .i{color:#dc2626}
+.who p{color:#444;font-size:.9rem;margin-top:8px}
+.notfor{margin-top:18px;border:1.5px dashed #f87171;background:#fff5f5;border-radius:16px;padding:20px 22px}
+.notfor h3{font-size:1.15rem}
+.notfor p{color:#444;font-size:.9rem;margin-top:6px}
+
+/* what you get */
+.get{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.get-left{position:sticky;top:30px;align-self:start}
+.get-left h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.get-left p{color:#444;margin-top:12px;max-width:420px}
+.get-left .cta-wrap{justify-content:flex-start}
+.mods{display:grid;gap:22px;max-width:460px}
+.mod{border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.mod:nth-child(4n+1){background:#fffbea}.mod:nth-child(4n+2){background:#f0f7ff}.mod:nth-child(4n+3){background:#eef0fb}.mod:nth-child(4n+4){background:#fdf0fb}
+.mod-head{display:flex;gap:12px;align-items:flex-start}
+.mod-ic{width:34px;height:34px;border-radius:9px;background:rgba(0,0,0,.07);display:grid;place-items:center;flex:none;margin-top:4px;font-size:1.1rem}
+.mod h3{font-size:1.55rem}
+.mod small{color:#777;font-size:.85rem}
+.mod .vis{margin-top:14px;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/11}
+.mod .vis img,.mod .vis video{width:100%;height:100%;object-fit:cover}
+.mod p{margin-top:12px;font-size:.95rem;color:#222}
+
+/* bonuses */
+.bonus-sec{background:linear-gradient(180deg,#fffbe8,#fff1b3 60%,#fff6cf)}
+.bonus-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:84px 22px;margin-top:70px;max-width:980px;margin-inline:auto}
+.bonus{width:200px;background:#fff;border-radius:16px;padding:70px 14px 18px;text-align:center;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.cover{position:absolute;left:50%;top:-56px;transform:translateX(-50%);width:100px;height:120px;border-radius:8px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,.25);background:#000}
+.cover img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.cover span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 .86rem/1.05 Grotesk,Inter;text-transform:uppercase;padding:8px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.bonus h3{font-size:1rem;line-height:1.3}
+.bonus .free{display:inline-block;margin-top:12px;border-radius:100px;padding:5px 14px;font-weight:800;font-size:.8rem;color:#fff}
+
+/* mentor */
+.mentor{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
+.m-photo{position:relative;width:min(380px,100%);aspect-ratio:1;margin:0 auto}
+.m-photo .circle{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffe27a,#f5b400 70%);overflow:hidden}
+.m-photo .circle img{width:100%;height:100%;object-fit:cover;object-position:center}
+.m-badge{position:absolute;background:#fff;border-radius:10px;padding:7px 11px;box-shadow:0 6px 18px rgba(0,0,0,.12);font-size:.68rem;font-weight:700;text-align:center;line-height:1.2;text-transform:uppercase;color:#555}
+.m-badge b{display:block;font:700 1.15rem Grotesk,Inter;color:#c48a00}
+.m-name{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:#fff;border-radius:10px;padding:8px 16px;box-shadow:0 6px 18px rgba(0,0,0,.12);text-align:center;white-space:nowrap}
+.m-name b{display:block;font:700 1rem Grotesk,Inter;color:#c48a00}
+.m-name small{font-size:.7rem;font-weight:700;letter-spacing:.04em}
+.mentor-copy .kick{border-left:4px solid var(--y);padding-left:12px}
+.mentor-copy .kick span{display:block;font:500 1.5rem Grotesk,Inter}
+.mentor-copy .kick b{display:block;font:700 2rem/1.15 Grotesk,Inter}
+.mentor-copy>p{margin:16px 0 8px;font-weight:600;font-size:.92rem}
+.mlist{list-style:none;display:grid;gap:8px}
+.mlist li{font-size:1.08rem;color:#222;padding-left:24px;position:relative}
+.mlist li:before{content:"✦";color:var(--y);position:absolute;left:0}
+.pricebar .btn .badge{display:none}
+.hero-copy{position:relative;z-index:1}
+.mentor-copy .cta-wrap{justify-content:flex-start}
+
+/* masterclass (certificate slot) */
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--ylight);border:1px solid var(--y);border-radius:100px;padding:4px 12px;font-size:.78rem;font-weight:600}
+.mc{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;margin-top:34px}
+.mc-card{background:#0d0d0d;border:3px solid #c9a227;border-radius:16px;padding:22px;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.mc-card .top{display:flex;align-items:center;gap:12px;border-bottom:1px solid #333;padding-bottom:14px}
+.mc-card .top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.mc-card .top b{font:700 1.15rem Grotesk,Inter;color:#f5d36b;display:block}
+.mc-card .top small{color:#aaa;font-size:.8rem}
+.niche-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.82rem}
+.niche-table th{text-align:left;color:#c9a227;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 4px;border-bottom:1px solid #333}
+.niche-table td{padding:8px 4px;border-bottom:1px solid #222;color:#ddd}
+.niche-table td.blur{filter:blur(4px);user-select:none}
+.mc-card .more{margin-top:10px;font-size:.8rem;color:#f5d36b;text-align:center}
+.mc-feats{display:grid;gap:16px}
+.mc-feat{display:flex;gap:13px}
+.mc-feat .ic{width:36px;height:36px;border-radius:9px;background:var(--ylight);display:grid;place-items:center;flex:none;font-size:1.15rem;color:#c48a00}
+.mc-feat b{display:block;font-size:1rem}
+.mc-feat p{font-size:.86rem;color:#555;margin-top:2px}
+.mc-price{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.mc-price b{font:700 2rem Grotesk,Inter}
+.mc-price small{color:#555;font-size:.82rem}
+.mc .cta-wrap{justify-content:flex-start;margin-top:18px}
+.mc .note{font-size:.74rem;color:#888;margin-top:10px}
+
+/* faq */
+.faq{max-width:1120px;margin:30px auto 0;display:grid;gap:12px}
+.faq details{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;width:24px;height:24px;border-radius:50%;background:#bdbdbd;color:#fff;display:grid;place-items:center;font-weight:700}
+.faq details[open] summary:after{content:"−"}
+.faq p{padding:0 20px 18px;color:#444}
+
+/* last chance */
+.last{max-width:620px;margin:0 auto;border:1.5px solid var(--y);border-radius:22px;background:#fff;padding:30px 26px}
+.last h2{text-align:center;font-size:1.8rem;text-transform:uppercase}
+.last .bro{font-weight:700;margin-top:18px}
+.last .p{color:#444;margin-top:10px}
+.ps{background:var(--ylight);border-left:4px solid var(--y);border-radius:6px;padding:12px 14px;margin-top:16px;font-size:.93rem}
+.ps p+p{margin-top:8px}
+
+footer{padding:40px 0 30px;text-align:center;color:#777;font-size:.82rem}
+footer .brand{font:500 1.35rem Grotesk,Inter;color:#111;margin:8px 0}
+footer .follow{color:#e8a600;font-weight:600}
+footer .links{margin-top:12px;display:flex;gap:16px;justify-content:center}
+footer .links a{text-decoration:underline}
+.disclaimer{max-width:820px;margin:26px auto 0;border-top:1px solid var(--line);padding-top:18px;font-size:.7rem;color:#999;text-align:left}
+.disclaimer b{display:block;text-align:center;color:#666;margin-bottom:8px}
+.disclaimer p+p{margin-top:8px}
+
+dialog{margin:auto;border:0;border-radius:16px;padding:14px;max-width:min(900px,94vw);background:#111;color:#fff}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog .x{position:absolute;right:10px;top:6px;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+dialog h3{font-size:1rem;margin:0 36px 10px 2px}
+dialog video,dialog img{width:100%;max-height:78vh;border-radius:10px;object-fit:contain;background:#000}
+
+@media (max-width:980px){
+  .hero-card{grid-template-columns:1fr;padding:28px 22px}
+  .hero-card{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-copy{display:contents}
+  .hero h1{order:1}.hero .sub{order:2;margin:14px 0 0}
+  .hero-media{order:3;margin:22px auto 0}
+  .hero-copy .cta-wrap{order:4;margin-top:34px}
+  .proof-row{order:5}
+  .swoosh{display:none}
+  .vgrid{grid-template-columns:1fr 1fr}
+  .who-grid{grid-template-columns:1fr 1fr}
+  .pains,.get,.mentor,.mc{grid-template-columns:1fr}
+  .get-left{position:static}
+  .mods{max-width:none}
+  .pb-mid{display:none}
+}
+@media (max-width:600px){
+  section{padding:56px 0}
+  .wrap{width:calc(100% - 28px)}
+  .hero h1{text-align:center}.hero .sub{text-align:center;font-size:1.12rem}
+  .hero-copy .cta-wrap{justify-content:center}
+  .proof-row{justify-content:center;text-align:left}
+  .hero-card{padding:24px 16px 30px}
+  .callout{padding:5px 9px}.callout b{font-size:1.05rem}.callout small{font-size:.66rem}
+  .talk{width:92%}.play{width:52px;height:52px}
+  .talk-label{font-size:.7rem;left:7px;bottom:7px}
+  .vgrid,.who-grid,.phases{grid-template-columns:1fr}
+  .btn{font-size:.95rem;padding:16px 20px}
+  .pricebar .btn{padding:12px 14px;font-size:.8rem}
+  .pb-price b{font-size:1.3rem}.pb-price s{font-size:1rem}
+  .bonus{width:calc(50% - 11px)}
+  .bonus-grid{row-gap:74px}
+  .meter-labels{font-size:.6rem}
+  .topbar{font-size:.76rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1Q11.3 5 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3.1 4M6.3 6.3C3.9 7.9 2.5 12 2.5 12S6 19 12 19c1.8 0 3.4-.5 4.7-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M7 6l9-3 1 3"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.6-1.4.2-2.8 1.8-2.8H17a4 4 0 0 0 4-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 20v-6M11 20V8M16 20v-9M21 4l-5 4-4-2-6 5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-setup" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
+</defs></svg>
+
+<div class="topbar"><span class="dot"></span><b>LAUNCH OFFER</b> | Code <b data-code></b> = <b data-final></b> instead of ₹499 · ends 31 Dec, 11:59 PM IST</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-card">
+      <svg class="swoosh" viewBox="0 0 500 500" aria-hidden="true"><path d="M60 420 C 160 240, 260 140, 450 70" stroke="#f5b400" stroke-width="70" fill="none" stroke-linecap="round" opacity=".9"/></svg>
+      <div class="hero-copy">
+        <h1>How 9-to-5ers Are Building <span class="y">Animated Faceless Channels</span> on <span class="chip-yt">YouTube</span> After Office Hours</h1>
+        <p class="sub">- Without showing their face, quitting their job, or learning to animate</p>
+        <div class="cta-wrap" style="justify-content:flex-start"><a class="btn" href="#" data-checkout>Yes! Get the system for ₹499<span class="badge" data-badge></span></a></div>
+        <div class="proof-row">
+          <div class="avatars"><img src="media/sanchit-avatar.jpg" alt=""><img src="media/nightlife.jpg" alt=""><img src="media/blocky-3d.jpg" alt=""><img src="media/space-flat.jpg" alt=""><img src="media/docu-3d.jpg" alt=""></div>
+          <div><b>73K+ followers <span class="stars">★★★★★</span></b><small>Built by @sanchitchat · 2.3M views in the last 30 days<br>A production system. Results vary and are not guaranteed.</small></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="dash-card"><img src="media/ig-sanchit-dashboard.jpg" alt="@sanchitchat Instagram professional dashboard: 2.3M views in the last 30 days"><span class="ring"></span></div>
+        <div class="callout"><b>2.3M views</b><small>on my page, last 30 days</small></div>
+        <div class="talk">
+          <div class="screen-bar"><i></i><i></i><i></i><span>Watch this first · 60 sec</span></div>
+          <div class="talk-vid" id="talkVid">
+            <video id="heroVid" src="media/intro.mp4" muted autoplay loop playsinline preload="auto" poster="media/intro-poster.jpg"></video>
+            <button class="unmute" id="heroPlay" type="button" aria-label="Play with sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap for sound</button>
+                      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-label="Results"><div class="ticker-track" id="ticker"></div></div>
+  <p class="ticker-note">Real numbers from my clients' Instagram insights. Individual results, not typical.</p>
+</section>
+
+<section>
+  <div class="wrap pains">
+    <div>
+      <h2>Do You Struggle With Any Of These?</h2>
+      <p class="lead">Tap and select the 3 that hurt the most right now ↓</p>
+    </div>
+    <div class="pain-list" id="pains">
+      <button class="pain" type="button"><span class="ic"><svg class="i"><use href="#i-eyeoff"/></svg></span>Scared to show your face on camera</button>
+      <button class="pain" type="button"><span class="ic"><svg class="i"><use href="#i-wallet"/></svg></span>Editors cost ₹1,000+ per video</button>
+      <button class="pain" type="button"><span class="ic"><svg class="i"><use href="#i-palette"/></svg></span>Zero idea how to animate</button>
+      <button class="pain" type="button"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span>No time for 10-hour edits</button>
+      <button class="pain" type="button"><span class="ic"><svg class="i"><use href="#i-compass"/></svg></span>Don't know which niche or topic to pick</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="pain-hit">If even ONE of these hit home, you're exactly who I built this system for.</p>
+    <div class="cta-wrap"><a class="btn" href="#" data-checkout>Yes! Get the system for ₹499<span class="badge" data-badge></span></a></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="sec-title">Animated Faceless Content Is <span class="g">Still Early</span></h2>
+    <p class="sec-sub">Most faceless pages still post stock clips and AI slideshows. Very few make real animation, because it used to need an animator.</p>
+    <div class="meter">
+      <div class="meter-bar"><span class="meter-pin"></span></div>
+      <div class="meter-labels"><span>EARLY</span><span>CROWDED</span><span>SATURATED</span></div>
+      <div class="phases">
+        <div class="now"><small>NOW</small><b>Early</b><p>Few pages make animated videos well. Small accounts still hit millions of views.</p></div>
+        <div><small>NEXT</small><b>Crowded</b><p>Tools get easier, every niche fills with animated pages. Reach gets harder.</p></div>
+        <div><small>LATER</small><b>Saturated</b><p>Only the best-made videos get seen. The easy early growth is gone.</p></div>
+      </div>
+      <p class="line">Jo pehle aayega, <span class="g">wahi jeetega.</span></p>
+    </div>
+    <p class="fine">My read of the trend from running pages, not a forecast anyone can guarantee.</p>
+  </div>
+</section>
+
+<section id="made">
+  <div class="wrap">
+    <h2 class="sec-title">What You Can Make With This System</h2>
+    <p class="sec-sub">Our own samples, each from a one-line prompt. Plus real reels and channels proving these styles pull millions.</p>
+    <div class="tabs"><div role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="0">Our videos</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="1">Viral reels</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="2">YouTube channels</button>
+    </div></div>
+    <div class="panel on" data-panel="0"><div class="vgrid" id="ourGrid"></div><p class="fine">Samples we made with the system. They're examples of the styles, not customer results.</p></div>
+    <div class="panel" data-panel="1"><div class="vgrid" id="viralGrid"></div><p class="fine">Views and followers checked on Instagram on 16 Dec 2026. Independent creators shown as examples of the format. They didn't use our system and don't endorse it.</p></div>
+    <div class="panel" data-panel="2"><div class="vgrid" id="ytGrid"></div><p class="fine">Views and subscribers checked on YouTube on 15 Dec 2026. Independent channels shown as examples of each style, not endorsements.</p></div>
+    <div class="cta-wrap"><a class="btn" href="#" data-checkout>Yes! Get the system for ₹499<span class="badge" data-badge></span></a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">Who Is This <span class="y">System</span> For?</h2>
+    <div class="who-grid">
+      <div class="who"><h3><svg class="i"><use href="#i-cap"/></svg>Students &amp; Freshers</h3><p>You want your own income from content without asking your parents for money, or showing your face.</p></div>
+      <div class="who"><h3><svg class="i"><use href="#i-briefcase"/></svg>Working Professionals</h3><p>You want a side project that fits in a few hours a week, not a second full-time job of editing.</p></div>
+      <div class="who"><h3><svg class="i"><use href="#i-camera"/></svg>Content Creators</h3><p>You want a look nobody else in your niche has, and to post more without burning out.</p></div>
+      <div class="who"><h3><svg class="i"><use href="#i-laptop"/></svg>Freelancers &amp; SMMs</h3><p>You want to deliver animated videos to clients in hours instead of days, and charge for it.</p></div>
+      <div class="who"><h3><svg class="i"><use href="#i-store"/></svg>Business Owners</h3><p>You want explainer videos for your brand without paying an agency every month.</p></div>
+      <div class="who"><h3><svg class="i"><use href="#i-cpu"/></svg>AI Builders</h3><p>You already use Claude and want a ready video pipeline instead of building one from scratch.</p></div>
+    </div>
+    <div class="notfor"><h3><svg class="i"><use href="#i-ban"/></svg>This Is NOT For You If…</h3><p>You want guaranteed views or income, a "post and get rich" shortcut, or results without publishing consistently. This is a production system that makes videos. It doesn't promise growth.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap get">
+    <div class="get-left">
+      <h2>What You Get In The <span class="y">₹499</span> System?</h2>
+      <p>Every step from topic to finished video, set up so Claude runs it for you. A 10-minute setup once, then one prompt per video.</p>
+      <div class="cta-wrap"><a class="btn" href="#" data-checkout>Yes, I want the system!<span class="badge" data-badge></span></a></div>
+    </div>
+    <div class="mods" id="mods"></div>
+  </div>
+</section>
+
+<section class="bonus-sec">
+  <div class="wrap">
+    <h2 class="sec-title">Unlock 6 Free Bonuses With Your ₹499</h2>
+    <p class="sec-sub" style="color:#444">Included free. Delivered in your download the moment you pay.</p>
+    <div class="bonus-grid" id="bonusGrid"></div>
+    <div class="cta-wrap"><a class="btn" href="#" data-checkout>Yes, I want all the bonuses!<span class="badge" data-badge></span></a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap mentor">
+    <div class="m-photo">
+      <div class="circle"><img src="media/sanchit-mentor.jpg" alt="Sanchit"></div>
+      <div class="m-badge" style="left:-6px;top:34%"><b>73K+</b>followers</div>
+      <div class="m-badge" style="right:-6px;top:20%"><b>2.3M</b>views · 30 days</div>
+      <div class="m-name"><b>SANCHIT</b><small>FACELESS CONTENT SYSTEMS</small></div>
+    </div>
+    <div class="mentor-copy">
+      <div class="kick"><span>Meet Your Creator</span><b>Sanchit AKA ‘@sanchitchat’</b></div>
+      <p>I didn't start with an editor, a studio or animation skills. Here's what I've built:</p>
+      <ul class="mlist">
+        <li>Making content for <b>3 years</b></li>
+        <li>Grew <b>@sanchitchat</b> to <b>73K+ followers</b></li>
+        <li><b>2.3M views</b> on my page in the last 30 days</li>
+        <li>Took a client from <b>4.6K to 18K followers</b></li>
+        <li>Built <b>16 animation styles</b> with Claude, the ones in this system</li>
+      </ul>
+      <div class="cta-wrap"><a class="btn" href="#" data-checkout>Yes, I want to learn from Sanchit<span class="badge" data-badge></span></a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">FAQs</h2>
+    <div class="faq">
+      <details><summary>I'm a total beginner. Will this work for me?</summary><p>Yes. You don't need to code or animate. Run one setup command, type your topic in plain English, and Claude does the rest.</p></details>
+      <details><summary>What computer do I need?</summary><p>Any recent Mac or Windows laptop or desktop. It renders on your own machine. A phone alone won't work.</p></details>
+      <details><summary>Do I need Higgsfield or other paid AI tools?</summary><p>No. No Higgsfield, no paid video or voice tools, no editor. The voice, the animation and the rendering run free on your computer. The only thing you need is a paid Claude plan (Anthropic's subscription, about $20 a month), which you buy from Anthropic, not from us.</p></details>
+      <details><summary>What if I can't make a video with it?</summary><p>Email us within 7 days. We'll help you get it running first. If you still can't make a video, you get a full refund. Details in the <a href="refund.html" style="text-decoration:underline">refund policy</a>.</p></details>
+      <details><summary>Do I need to show my face or record my voice?</summary><p>No. A free AI narrator reads your script. You can also record your own voice, and the animation is timed to it.</p></details>
+      <details><summary>How does the launch coupon work?</summary><p>Enter the code at checkout before 31 Dec, 11:59 PM IST and the price drops to the coupon price. The deadline is real: after it, the code stops working and the price stays ₹499.</p></details>
+      <details><summary>How do I get access after paying?</summary><p>Sign in to the buyer portal with the email you paid with. Your download, the bonuses and the setup walkthrough are there.</p></details>
+      <details><summary>Can I make Hindi videos?</summary><p>The included free voice is English. You can record your own Hindi voice-over and the system will time the animation to it.</p></details>
+      <details><summary>Can I use the videos commercially?</summary><p>Yes. Videos you make are yours to post, monetise or deliver to clients. You can't resell or share the system itself.</p></details>
+      <details><summary>How soon will I see results?</summary><p>There's no fixed timeline and no guarantee. The system makes better-looking videos faster. Views depend on your niche, topics and how consistently you post.</p></details>
+      <details><summary>Is this a get-rich-quick or "passive income" scheme?</summary><p>No. It's a production system. A faceless page is real work: picking topics, writing and posting consistently. This makes the video part much faster. It doesn't promise income.</p></details>
+    </div>
+    <div class="cta-wrap"><a class="btn" href="#" data-checkout>Yes! Get the system for ₹499<span class="badge" data-badge></span></a></div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="last">
+      <h2>Haven't Got It Yet???</h2>
+      <p class="bro">BRO. You read the entire page.</p>
+      <p class="p">People don't scroll this far unless something clicked.</p>
+      <div class="ps">
+        <p><b>P.S.</b> - It's ₹499. One edited reel from a freelancer costs more. This gives you the whole studio, for every video you'll ever make.</p>
+        <p><b>P.P.S.</b> - With code <b data-code></b> it's <b data-final></b> until 31 Dec. After that, it's ₹499.</p>
+      </div>
+      <div class="cta-wrap"><a class="btn" href="#" data-checkout>Yes! Get the system for ₹499<span class="badge" data-badge></span></a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Sanchit © 2026 All rights reserved · Faceless by SanchitChat</p>
+    <p class="brand">Faceless by SanchitChat</p>
+    <a class="follow" href="https://www.instagram.com/sanchitchat/" target="_blank" rel="noopener">Follow on Instagram ↗</a>
+    <div class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="refund.html">Refund Policy</a><a href="mailto:facelessbysc@gmail.com">Contact</a><a href="#" data-portal>Buyer login</a></div>
+    <div class="disclaimer">
+      <b>Disclaimer</b>
+      <p>This website is not affiliated with, endorsed by or sponsored by Meta Platforms (Instagram, Facebook), Google (YouTube) or Anthropic (Claude). All trademarks belong to their owners.</p>
+      <p>Faceless by SanchitChat sells a production system for making animated videos. We don't guarantee views, followers, monetisation or income. Results shown on this page are individual results from real accounts, shared with permission, and are not typical. Your results depend on your niche, consistency, effort and many factors outside our control.</p>
+      <p>Creators and channels shown as style examples are independent and did not use or endorse this product. Running the system needs a paid Claude plan, which is billed by Anthropic, not by us.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="pricebar" id="pricebar"><div class="wrap">
+  <div class="pb-price"><s>₹499</s><b><span data-final></span>/- Only</b><small>With code <b data-code></b> · till 31 Dec</small></div>
+  <div class="pb-mid"><span><svg class="i"><use href="#i-clock"/></svg> <span class="cd" data-cd-text></span></span><span><svg class="i"><use href="#i-layers"/></svg> 16 styles</span><span><svg class="i"><use href="#i-check"/></svg> One-time</span></div>
+  <a class="btn" href="#" data-checkout>Get it now<span class="badge" data-badge></span></a>
+</div></div>
+
+<dialog id="player"><button class="x" type="button" aria-label="Close">×</button><h3 id="pTitle"></h3><video id="pVideo" controls playsinline></video><img id="pImg" alt="" hidden></dialog>
+
+<script>
+const CHECKOUT_URL = "";
+const PORTAL_URL = "";
+const I = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('[data-checkout]').forEach(a => { if (CHECKOUT_URL) a.href = CHECKOUT_URL; else a.addEventListener('click', e => { e.preventDefault(); alert('Checkout link coming soon.'); }); });
+document.querySelectorAll('[data-portal]').forEach(a => { if (PORTAL_URL) a.href = PORTAL_URL; else a.addEventListener('click', e => { e.preventDefault(); alert('The buyer portal opens with the first sale.'); }); });
+
+// ===== LAUNCH COUPON. Create the same code in TagMango before going live. Set TagMango to send buyers to thanks.html after payment. Fixed deadline, never resets. =====
+const OFFER = { code: 'FACELESS10', pct: 10, price: 499, ends: '2026-12-31T23:59:59+05:30' };
+(() => {
+  const end = new Date(OFFER.ends).getTime(), finalPrice = Math.round(OFFER.price * (100 - OFFER.pct) / 100);
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const left = end - Date.now(), live = left > 0;
+    document.querySelectorAll('[data-code]').forEach(e => e.textContent = OFFER.code);
+    document.querySelectorAll('[data-final]').forEach(e => e.textContent = '₹' + (live ? finalPrice : OFFER.price));
+    if (!live) { document.querySelectorAll('.topbar,.pb-price s,.pb-price small,.pb-mid span:first-child').forEach(e => e.remove()); document.querySelectorAll('[data-badge]').forEach(e => e.textContent = 'ONE-TIME'); return false; }
+    const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+    document.querySelectorAll('[data-cd-text]').forEach(e => e.textContent = `${d}d ${pad(h)}:${pad(m)}:${pad(s)}`);
+    document.querySelectorAll('[data-badge]').forEach(e => e.textContent = `₹${finalPrice} with ${OFFER.code} · ${d}d left`);
+    return true;
+  };
+  if (tick()) setInterval(tick, 1000);
+})();
+
+// hero talking-head video. Drop your 60-sec intro into media/ and put its path here.
+const INTRO_VIDEO = "media/intro.mp4";
+const hv = document.getElementById('heroVid'), tv = document.getElementById('talkVid');
+// Starts by itself, muted and looping (browsers only allow muted autoplay).
+hv.muted = true; hv.play().catch(() => {});
+// Tap: restart from the beginning with sound and controls.
+function heroSound() {
+  if (tv.classList.contains('playing')) return;
+  hv.muted = false; hv.currentTime = 0; hv.controls = true; tv.classList.add('playing'); hv.play().catch(() => {});
+}
+document.getElementById('heroPlay').addEventListener('click', heroSound);
+hv.addEventListener('click', heroSound);
+
+// ===== CLIENT RESULTS: real numbers only, from each client's Instagram insights screenshots =====
+// To add a client photo: put it in media/ and set photo: 'media/<file>.jpg'. Without a photo the card shows their initial.
+const WHO = {
+  K: { name: 'Kunaal Naik', sub: '@coachkunaalnaik', color: '#e8a600', photo: 'media/client-kunaal.jpg' },
+  G: { name: 'Garvita Rathee', sub: 'Faceless study page', color: '#7c3aed', photo: 'media/client-garvita.jpg' },
+  B: { name: 'Binu Vadavana', sub: 'Binu Yoga Fitness', color: '#0d9488', photo: 'media/client-binu.jpg' },
+  A: { name: 'Nishtha Bhawnani', sub: 'Faceless business page', color: '#db2777', photo: 'media/client-nishtha.jpg' },
+  P: { name: 'Abhishek Pandey', sub: 'Faceless page', color: '#2563eb', photo: 'media/client-abhishek.jpg' },
+};
+const TICKER = [
+  ['K', '4.6K → 18K', 'followers on Instagram'],
+  ['G', '4.5M views', 'on a single reel'],
+  ['B', '16K views', '92% from people who didn\'t follow him'],
+  ['K', '1.8M views', 'in 30 days'],
+  ['A', '70K views', 'on one faceless reel'],
+  ['P', '777K views', 'on his faceless reels'],
+  ['G', '357 days', 'of watch time on one reel'],
+  ['K', '919K accounts', 'reached in 30 days'],
+  ['B', '10.5K views', 'on one yoga reel'],
+  ['P', 'Brand deals', 'multiple paid brand integrations'],
+  ['G', '1.1M views', 'in 30 days'],
+  ['K', '770K views', 'on his top reel'],
+  ['G', '+2,239%', 'more accounts reached in 30 days'],
+];
+const tk = TICKER.map(([k, big, line]) => { const w = WHO[k]; const logo = w.photo ? `<img class="ini" src="${w.photo}" alt="">` : `<span class="ini" style="background:${w.color}">${w.name[0]}</span>`; return `<div class="tcard"><div class="res"><b>${esc(big)}</b><span>${esc(line)}</span></div><div class="tw">${logo}<div><b>${esc(w.name)}</b><small>${esc(w.sub)}</small></div></div></div>`; }).join('');
+document.getElementById('ticker').innerHTML = tk + tk;
+
+// pains: max 3 selected
+const pains = [...document.querySelectorAll('.pain')];
+pains.forEach(p => p.addEventListener('click', () => { if (!p.classList.contains('on') && pains.filter(x => x.classList.contains('on')).length >= 3) return; p.classList.toggle('on'); }));
+
+// tabs
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('[data-panel]').forEach(p => p.classList.toggle('on', p.dataset.panel === b.dataset.tab));
+}));
+
+const OURS = [
+  ['docu-3d', 'Docu 3D', 'A true-crime documentary, rebuilt in 3D'],
+  ['nightlife', 'Night City', 'Why a phone buzz feels good'],
+  ['blocky-3d', 'Blocky 3D', 'One key that opens every door'],
+  ['space-flat', 'Flat Space', 'How far away is the Sun?'],
+  ['exploded-3d', 'Exploded Product', "What's inside your phone?"],
+  ['map-route-3d', '3D Map Route', 'A route told on a 3D city map'],
+  ['voxel-3d', 'Voxel World', 'The baker who woke at 3 a.m. for 40 years'],
+  ['paper-collage', 'Paper Collage', 'A collage explainer, Vox style'],
+  ['cartoon-cast', 'Cartoon Cast', 'A relatable story with a cartoon cast'],
+];
+document.getElementById('ourGrid').innerHTML = OURS.map(o => `<div class="vcard"><button class="media" type="button" data-sample="${o[0]}" data-title="${esc(o[1] + ': ' + o[2])}"><img src="media/${o[0]}.jpg" alt="" loading="lazy"><span class="playdot">${PLAY}</span></button><h3>${esc(o[2])}</h3><p>${esc(o[1])} style · from one prompt</p></div>`).join('');
+
+const VIRAL = [
+  { handle: 'zackdfilms', img: 'media/ig-zackdfilms.jpg', url: 'https://www.instagram.com/reel/Dg6Aq0nJKa3/', views: 30.5e6, followers: 12e6, style: '3D animated explainers' },
+  { handle: 'agentpoly', img: 'media/ig-agentpoly.jpg', url: 'https://www.instagram.com/reel/DegzinhSGtF/', views: 5.2e6, followers: 35.3e3, style: 'AI-animated 3D character' },
+  { handle: 'kurzgesagt', img: 'media/ig-kurzgesagt.jpg', url: 'https://www.instagram.com/reel/Cx-zg5TsX6A/', views: 3.4e6, followers: 2e6, style: 'Flat 2D animation' },
+];
+const f = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
+document.getElementById('viralGrid').innerHTML = VIRAL.map(v => { const x = v.views / v.followers; return `<div class="vcard"><a class="media" href="${v.url}" target="_blank" rel="noopener"><img src="${v.img}" alt="Reel by @${v.handle}" loading="lazy"><span class="playdot">${PLAY}</span></a><h3>@${v.handle}</h3><p>${esc(v.style)}</p><div class="nums"><div><b>${f(v.views)}</b>views</div><div><b>${f(v.followers)}</b>followers</div></div><span class="ratio">${x >= 10 ? Math.round(x) : x.toFixed(1)}× their follower count</span></div>`; }).join('');
+
+const REFS = [
+  { style: 'Docu 3D', sample: 'docu-3d', featured: true, id: 'za34HuD8ca4', title: 'The Genius Escape of Alcatraz Prison', channel: 'Atrium', handle: 'AtriumExplores', meta: '1.3M views · 424K subscribers', desc: 'A true escape rebuilt as a cinematic 3D documentary. Our Docu 3D style follows this look: distant figures, moody light and slow camera moves.' },
+  { style: 'Night City', sample: 'nightlife', id: 'VufDd-QL1c0', title: 'Animator vs. Animation 4', channel: 'Alan Becker', handle: 'alanbecker', meta: '204M views · 34.6M subscribers', desc: 'The biggest stick-figure channel on YouTube. Simple figures and strong motion, no faces needed.' },
+  { style: 'Flat Space', sample: 'space-flat', id: '3mnSDifDSxQ', title: 'The Largest Star in the Universe – Size Comparison', channel: 'Kurzgesagt', handle: 'kurzgesagt', meta: '35M views · 25.9M subscribers', desc: 'Bright flat vector art that makes space and science easy to watch.' },
+  { style: 'Blocky 3D', sample: 'blocky-3d', id: '_XV6Jz3Xg18', title: "Ohio's 1986 Balloon Disaster", channel: 'Zack D. Films', handle: 'zackdfilms', meta: '21M views · 30M subscribers', desc: 'A real event told as a short 3D cartoon, built around one striking moment.' },
+  { style: 'Voxel World', sample: 'voxel-3d', id: 'GW_fdXHOWp4', title: 'Animation vs. Minecraft (original)', channel: 'Alan Becker', handle: 'alanbecker', meta: '354M views · 34.6M subscribers', desc: 'Blocky voxel worlds are some of the most-watched animation on the platform.' },
+  { style: 'Exploded Product', sample: 'exploded-3d', id: 'ZQvfHyfgBtA', title: 'How a Car Engine Works', channel: 'Animagraffs', handle: 'animagraffs', meta: '19M views · 1.95M subscribers', desc: 'Machines pulled apart in 3D, layer by layer, so each part is easy to follow.' },
+  { style: '3D Map Route', sample: 'map-route-3d', id: 'jlX7tl1QvJs', title: 'How North Korea Finally Made It Impossible to Escape', channel: 'RealLifeLore', handle: 'RealLifeLore', meta: '21M views · 7.93M subscribers', desc: 'Maps and routes carry the whole story in this geography explainer.' },
+  { style: 'Cartoon Cast', sample: 'cartoon-cast', id: '2yFCyPX3kT0', title: 'Annoying Customers', channel: 'TheOdd1sOut', handle: 'theodd1sout', meta: '118M views · 20.8M subscribers', desc: 'Simple cartoon characters telling a relatable story.' },
+  { style: 'Born Verse', sample: 'born-verse', id: 'IDZPvfsyzzA', title: 'He started his new job at 7:30 AM. By 9:45 AM, he grounded America.', channel: 'The Infographics Show', handle: 'TheInfographicsShow', meta: '2.8M views · 15.5M subscribers', desc: 'A long-form narrated story with one cartoon lead, told minute by minute.' },
+  { style: 'Paper Collage', sample: 'paper-collage', id: 'uK_1UiwTANw', title: 'Creatine, debunked', channel: 'Vox', handle: 'Vox', meta: '1.5M views · 12.7M subscribers', desc: 'Vox made the collage explainer famous: cut-outs, textures and labels over a clear argument.' },
+  { style: 'Kinetic Pop', sample: 'kinetic-pop', id: 'ggUduBmvQ_4', title: 'How Airlines Quietly Became Banks', channel: 'Wendover Productions', handle: 'Wendoverproductions', meta: '7.3M views · 4.92M subscribers', desc: 'Numbers, charts and bold text that move with the narration.' }
+];
+
+document.getElementById('ytGrid').innerHTML = REFS.map(r => `<div class="vcard"><a class="media wide" href="https://www.youtube.com/watch?v=${r.id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="" loading="lazy"><span class="playdot">${PLAY}</span></a><h3>${esc(r.title)}</h3><p>${esc(r.channel)} · ${esc(r.meta)}</p><div class="links"><a href="https://www.youtube.com/@${r.handle}" target="_blank" rel="noopener">Channel ↗</a><a href="#" data-sample="${r.sample}" data-title="${esc('Our ' + r.style + ' sample')}">Our ${esc(r.style)} sample</a></div></div>`).join('');
+
+const MODS = [
+  ['setup', 'One-Command Setup', 'Step 1 · about 10 min, once', 'img', 'media/voxel-3d.jpg', 'Run <b>/faceless:setup</b> on Mac or Windows. It installs everything and makes a test video.'],
+  ['compass', 'Topic Finder', 'Step 2', 'img', 'media/map-route-3d.jpg', 'Find topics people are <b>already searching for</b> in your niche, before you write a word.'],
+  ['pen', 'Scripts That Hold Attention', 'Step 3', 'img', 'media/paper-collage.jpg', 'Hook, rising beats and payoff, using the <b>same playbooks I use</b> on my own page.'],
+  ['mic', 'Free AI Voice', 'Step 4', 'img', 'media/cartoon-cast.jpg', 'A natural narrator that runs on your computer, <b>timed word by word</b>. No monthly voice bill.'],
+  ['palette', '16 Animation Styles', 'Step 5', 'vid', 'media/nightlife.mp4', 'Stick figures, 3D, voxel, maps, space, collage, <b>3D documentary</b> and more. Shorts and long-form.'],
+  ['film', 'Edit & Export', 'Step 6', 'img', 'media/kinetic-pop.jpg', 'Captions, music and sound timed to the voice, then an <b>MP4 ready to post</b> on YouTube and Instagram.'],
+  ['refresh', 'Free Updates', 'Forever', 'img', 'media/space-flat.jpg', 'New styles and fixes as I add them, <b>at no extra cost</b>.'],
+];
+document.getElementById('mods').innerHTML = MODS.map(m => `<div class="mod"><div class="mod-head"><span class="mod-ic">${I(m[0])}</span><div><h3>${esc(m[1])}</h3><small>(${esc(m[2])})</small></div></div><div class="vis">${m[3] === 'vid' ? `<video src="${m[4]}" muted autoplay loop playsinline preload="metadata"></video>` : `<img src="${m[4]}" alt="" loading="lazy">`}</div><p>${m[5]}</p></div>`).join('');
+
+const BONUS = [
+  ['media/kinetic-pop.jpg', '75 ChatGPT Prompts', '75 ChatGPT Growth Prompts (YouTube + Instagram)', '#f5b400'],
+  ['media/docu-3d.jpg', '133 Channels', '133 Faceless YouTube Channels Getting Views Right Now (PDF)', '#16a34a'],
+  ['media/paper-collage.jpg', '5 Content Playbooks', '5 Content Playbooks: hooks, scripts, thumbnails', '#ef4444'],
+  ['media/map-route-3d.jpg', 'Topic Finder', 'Topic Finder Prompt Pack', '#a21caf'],
+  ['media/exploded-3d.jpg', 'Script Prompts', 'Script Prompts That Hold Attention', '#3b82f6'],
+  ['media/space-flat.jpg', 'Free Updates', 'Every New Style, Free', '#6d5dfc'],
+];
+document.getElementById('bonusGrid').innerHTML = BONUS.map(b => `<div class="bonus"><div class="cover"><img src="${b[0]}" alt=""><span>${esc(b[1])}</span></div><h3>${esc(b[2])}</h3><span class="free" style="background:${b[3]}">FREE</span></div>`).join('');
+
+// player
+const dlg = document.getElementById('player'), pv = document.getElementById('pVideo'), pi = document.getElementById('pImg');
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-sample]'), z = e.target.closest('[data-img]');
+  if (s) { e.preventDefault(); pi.hidden = true; pv.hidden = false; pv.src = `media/${s.dataset.sample}.mp4`; document.getElementById('pTitle').textContent = s.dataset.title; dlg.showModal(); pv.play().catch(() => {}); }
+  else if (z) { pv.pause(); pv.hidden = true; pi.hidden = false; pi.src = z.dataset.img; document.getElementById('pTitle').textContent = z.dataset.cap; dlg.showModal(); }
+});
+dlg.querySelector('.x').addEventListener('click', () => dlg.close());
+dlg.addEventListener('close', () => pv.pause());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>
