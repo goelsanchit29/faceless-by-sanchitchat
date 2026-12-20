@@ -335,6 +335,12 @@ body{padding-bottom:0}
 @media (max-width:980px){.plan{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.plan{grid-template-columns:1fr}.steps{padding:22px 18px}.assist{flex-direction:column;text-align:center}.buy{padding:24px 18px}}
 [hidden]{display:none!important}
+.dl{margin-top:20px;padding:20px;border:1.5px solid var(--y);background:var(--ylight);border-radius:16px;text-align:center}
+.dl p{font-size:.86rem;color:#444;margin-top:12px}
+.grow{flex:1;min-width:0}
+.cmd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:9px;padding:10px 10px 10px 14px;background:#111;color:#ffe27a;border:0;border-radius:10px;cursor:pointer;text-align:left}
+.cmd code{font:500 .82rem/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;min-width:0}
+.cmd i{font:700 .72rem Inter,sans-serif;background:#ffd54a;color:#000;border-radius:6px;padding:6px 9px;flex:none}
 </style>
 </head>
 <body>
@@ -367,16 +373,20 @@ body{padding-bottom:0}
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
 </defs></svg>
 
-<div class="okbar"><svg class="i"><use href="#i-check"/></svg> Payment successful. Your access email is on its way.</div>
+<div class="okbar"><svg class="i"><use href="#i-check"/></svg> Payment successful. Follow the steps below.</div>
 
 <section style="padding-top:10px">
   <div class="wrap">
     <div class="steps">
       <h1>You're in. Here's how to make your first video.</h1>
       <p>Takes about an hour, start to finish.</p>
-      <div class="step"><span class="n">1</span><div><b>Check your email</b><p>Sign in to the buyer portal with the email you paid with. Your download, bonuses and setup video are there.</p></div></div>
-      <div class="step"><span class="n">2</span><div><b>Run the 10-minute setup</b><p>Open Claude Code and type <b>/faceless:setup</b>. It installs everything and makes a test video.</p></div></div>
-      <div class="step"><span class="n">3</span><div><b>Make your first video</b><p>Type your topic and pick a style. One prompt per video from here.</p></div></div>
+      <div class="dl" data-has-product hidden><a class="btn" href="#" data-product target="_blank" rel="noopener">Download your system</a><p>One zip with everything, bonuses included (about 130 MB). Open this page on your computer, not your phone.</p></div>
+      <p class="dl" data-no-product><b>We'll email your download link</b> to the address you paid with.</p>
+      <div class="step"><span class="n">1</span><div><b>Download and unzip</b><p>Save the zip to your Downloads folder and unzip it there. On Windows, right-click it and choose Extract All. You'll get a folder called <b>faceless-by-sanchitchat</b>. Bookmark this page so you can come back to it.</p></div></div>
+      <div class="step"><span class="n">2</span><div><b>Get Claude Code</b><p>You need a paid Claude plan (Pro or Max). Install it from <a href="https://claude.com/claude-code" target="_blank" rel="noopener" style="text-decoration:underline">claude.com/claude-code</a> and sign in.</p></div></div>
+      <div class="step"><span class="n">3</span><div class="grow"><b>Add the system to Claude</b><p>Open Terminal (Mac) or PowerShell (Windows). Paste these one at a time and press Enter after each.</p><button class="cmd" type="button" data-cmd><code>mv "$HOME/Downloads/faceless-by-sanchitchat" "$HOME/"</code><i>Copy</i></button><button class="cmd" type="button" data-cmd><code>claude plugin marketplace add "$HOME/faceless-by-sanchitchat"</code><i>Copy</i></button><button class="cmd" type="button" data-cmd><code>claude plugin install faceless@faceless-by-sanchitchat</code><i>Copy</i></button><p>The first line moves the folder to your home folder. Don't delete it: Claude reads the system from there.</p></div></div>
+      <div class="step"><span class="n">4</span><div class="grow"><b>Run the one-time setup</b><p>Type <b>claude</b> to start Claude Code, then paste this. It downloads about 1 GB and makes a test video.</p><button class="cmd" type="button" data-cmd><code>/faceless:setup</code><i>Copy</i></button></div></div>
+      <div class="step"><span class="n">5</span><div class="grow"><b>Make your first video</b><p>Change the topic and send it. One prompt per video from here.</p><button class="cmd" type="button" data-cmd><code>Use the faceless system to plan my first video about [your topic].</code><i>Copy</i></button></div></div>
       <p class="small">Stuck on setup? Email <a href="mailto:facelessbysc@gmail.com">facelessbysc@gmail.com</a> and we'll help, or ask in the weekly live session. If you still can't make a video, you get a full refund (<a href="refund.html">refund policy</a>).</p>
     </div>
 
@@ -400,7 +410,6 @@ body{padding-bottom:0}
       <p class="note" data-has-session hidden>The day, time and joining link for each session are shared in the group.</p>
       <p class="note" data-no-session>The day, time and joining link will be sent to the email you paid with.</p>
     </div>
-    <a class="skip" href="#" data-portal>Take me to my download</a>
   </div>
 </section>
 
@@ -412,12 +421,15 @@ body{padding-bottom:0}
 </footer>
 
 <script>
-// Fill these in before launch: the WhatsApp group invite for the weekly session, and the buyer portal.
+// Fill these in before launch: the WhatsApp group invite for the weekly session, and the product download (a Google Drive link to faceless-by-sanchitchat.zip).
 const SESSION_URL = "https://chat.whatsapp.com/EG6yN7xNCqYKx3ZiGS7zok";
-const PORTAL_URL = "";
-const wire = (sel, url, msg) => document.querySelectorAll(sel).forEach(a => { if (url) a.href = url; else a.addEventListener('click', e => { e.preventDefault(); alert(msg); }); });
+const PRODUCT_URL = "";
 if (SESSION_URL) { document.querySelector('[data-session]').href = SESSION_URL; document.querySelectorAll('[data-has-session]').forEach(e => e.hidden = false); document.querySelector('[data-no-session]').hidden = true; }
-wire('[data-portal]', PORTAL_URL, 'Check your email for your access link.');
+if (PRODUCT_URL) { document.querySelector('[data-product]').href = PRODUCT_URL; document.querySelector('[data-has-product]').hidden = false; document.querySelector('[data-no-product]').hidden = true; }
+document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('click', async () => {
+  const l = b.querySelector('i'); try { await navigator.clipboard.writeText(b.querySelector('code').textContent); l.textContent = 'Copied'; } catch { l.textContent = 'Select it'; }
+  setTimeout(() => l.textContent = 'Copy', 2000);
+}));
 </script>
 </body>
 </html>
