@@ -396,7 +396,8 @@ body{padding-bottom:0}
       <span class="pill"><svg class="i"><use href="#i-chat"/></svg> WEEKLY LIVE DOUBT SESSION</span>
       <div class="mc-price" style="margin-top:14px"><b>Free</b><small>for buyers</small></div>
       <p style="color:#444;margin-top:6px">Try to make your first video before you join. You'll get much more out of it.</p>
-      <div class="cta-wrap" data-has-session hidden><a class="btn" href="#" data-session>Join the weekly session</a></div>
+      <div class="cta-wrap" data-has-session hidden><a class="btn" href="#" data-session target="_blank" rel="noopener">Join the WhatsApp group</a></div>
+      <p class="note" data-has-session hidden>The day, time and joining link for each session are shared in the group.</p>
       <p class="note" data-no-session>The day, time and joining link will be sent to the email you paid with.</p>
     </div>
     <a class="skip" href="#" data-portal>Take me to my download</a>
@@ -411,11 +412,11 @@ body{padding-bottom:0}
 </footer>
 
 <script>
-// Fill these in before launch: the link buyers use to join the weekly session (a WhatsApp group or Zoom registration), and the buyer portal.
+// Fill these in before launch: the WhatsApp group invite for the weekly session, and the buyer portal.
 const SESSION_URL = "";
 const PORTAL_URL = "";
 const wire = (sel, url, msg) => document.querySelectorAll(sel).forEach(a => { if (url) a.href = url; else a.addEventListener('click', e => { e.preventDefault(); alert(msg); }); });
-if (SESSION_URL) { document.querySelector('[data-session]').href = SESSION_URL; document.querySelector('[data-has-session]').hidden = false; document.querySelector('[data-no-session]').hidden = true; }
+if (SESSION_URL) { document.querySelector('[data-session]').href = SESSION_URL; document.querySelectorAll('[data-has-session]').forEach(e => e.hidden = false); document.querySelector('[data-no-session]').hidden = true; }
 wire('[data-portal]', PORTAL_URL, 'Check your email for your access link.');
 </script>
 </body>
