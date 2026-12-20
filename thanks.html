@@ -413,7 +413,7 @@ body{padding-bottom:0}
 
 <script>
 // Fill these in before launch: the WhatsApp group invite for the weekly session, and the buyer portal.
-const SESSION_URL = "";
+const SESSION_URL = "https://chat.whatsapp.com/EG6yN7xNCqYKx3ZiGS7zok";
 const PORTAL_URL = "";
 const wire = (sel, url, msg) => document.querySelectorAll(sel).forEach(a => { if (url) a.href = url; else a.addEventListener('click', e => { e.preventDefault(); alert(msg); }); });
 if (SESSION_URL) { document.querySelector('[data-session]').href = SESSION_URL; document.querySelectorAll('[data-has-session]').forEach(e => e.hidden = false); document.querySelector('[data-no-session]').hidden = true; }
