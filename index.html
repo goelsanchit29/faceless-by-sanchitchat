@@ -328,6 +328,7 @@ dialog video,dialog img{width:100%;max-height:78vh;border-radius:10px;object-fit
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
 </defs></svg>
 
@@ -486,6 +487,7 @@ dialog video,dialog img{width:100%;max-height:78vh;border-radius:10px;object-fit
       <details><summary>Do I need to show my face or record my voice?</summary><p>No. A free AI narrator reads your script. You can also record your own voice, and the animation is timed to it.</p></details>
       <details data-offer><summary>How long is the ₹499 price available?</summary><p>Until 31 Dec, 11:59 PM IST. After that, the price goes up to ₹1,999. You don't need a coupon code, and it's a one-time payment either way.</p></details>
       <details><summary>How do I get access after paying?</summary><p>Sign in to the buyer portal with the email you paid with. Your download, the bonuses and the setup walkthrough are there.</p></details>
+      <details><summary>What if I get stuck?</summary><p>Join the weekly live doubt-solving session and ask me directly. It's included for everyone who buys the system. You can also email us any time, and we reply within 2 working days.</p></details>
       <details><summary>Can I make Hindi videos?</summary><p>The included free voice is English. You can record your own Hindi voice-over and the system will time the animation to it.</p></details>
       <details><summary>Can I use the videos commercially?</summary><p>Yes. Videos you make are yours to post, monetise or deliver to clients. You can't resell or share the system itself.</p></details>
       <details><summary>How soon will I see results?</summary><p>There's no fixed timeline and no guarantee. The system makes better-looking videos faster. Views depend on your niche, topics and how consistently you post.</p></details>
@@ -654,6 +656,7 @@ const MODS = [
   ['mic', 'Free AI Voice', 'Step 4', 'img', 'media/cartoon-cast.jpg', 'A natural narrator that runs on your computer, <b>timed word by word</b>. No monthly voice bill.'],
   ['palette', '16 Animation Styles', 'Step 5', 'vid', 'media/nightlife.mp4', 'Stick figures, 3D, voxel, maps, space, collage, <b>3D documentary</b> and more. Shorts and long-form.'],
   ['film', 'Edit & Export', 'Step 6', 'img', 'media/kinetic-pop.jpg', 'Captions, music and sound timed to the voice, then an <b>MP4 ready to post</b> on YouTube and Instagram.'],
+  ['chat', 'Weekly Live Doubt Session', 'Every week · live with me', 'img', 'media/sanchit-profile.jpg', 'Stuck on setup, a script or your niche? <b>Ask me live</b> in a weekly session for buyers. Included in the price.'],
   ['refresh', 'Free Updates', 'Forever', 'img', 'media/space-flat.jpg', 'New styles and fixes as I add them, <b>at no extra cost</b>.'],
 ];
 document.getElementById('mods').innerHTML = MODS.map(m => `<div class="mod"><div class="mod-head"><span class="mod-ic">${I(m[0])}</span><div><h3>${esc(m[1])}</h3><small>(${esc(m[2])})</small></div></div><div class="vis">${m[3] === 'vid' ? `<video src="${m[4]}" muted autoplay loop playsinline preload="metadata"></video>` : `<img src="${m[4]}" alt="" loading="lazy">`}</div><p>${m[5]}</p></div>`).join('');
